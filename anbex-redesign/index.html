@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>IOSAT® — FDA-Approved Thyroid Protection | Anbex, Inc.</title>
+    <meta name="description" content="FDA-approved IOSAT® Potassium Iodide tablets by Anbex, Inc. Protect your family's thyroid in a nuclear radiation emergency. Made in the USA since 1982.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <style>
+        :root {
+            --black: #111;
+            --white: #fff;
+            --off-white: #F8F7F4;
+            --warm-gray: #E8E6E1;
+            --mid-gray: #999;
+            --light-gray: #ccc;
+            --red: #E30613;
+            --serif: 'Instrument Serif', Georgia, serif;
+            --sans: 'DM Sans', system-ui, sans-serif;
+            --max-w: 1200px;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--sans);
+            color: var(--black);
+            background: var(--off-white);
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        img { max-width: 100%; display: block; }
+        a { text-decoration: none; color: inherit; }
+        button { cursor: pointer; border: none; background: none; font-family: inherit; }
+
+        ::selection { background: rgba(227,6,19,0.15); }
+
+        /* ─── NAV ─── */
+        .nav {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+            padding: 1.25rem 0;
+            background: rgba(248,247,244,0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0,0,0,0.07);
+        }
+        .nav-inner {
+            max-width: var(--max-w); margin: 0 auto; padding: 0 2rem;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .nav-logo {
+            font-family: var(--serif); font-size: 1.625rem;
+            color: var(--red); letter-spacing: 1px;
+        }
+        .nav-right { display: flex; align-items: center; gap: 2.5rem; }
+        .nav-right a {
+            font-size: 0.8125rem; font-weight: 600;
+            color: var(--black);
+            transition: color 0.25s;
+        }
+        .nav-right a:hover { color: var(--red); }
+        .nav-right .nav-btn {
+            font-size: 0.8125rem; font-weight: 600;
+            color: var(--white); background: var(--black);
+            padding: 0.625rem 1.5rem; border-radius: 4px;
+            transition: background 0.25s;
+        }
+        .nav-right .nav-btn:hover { background: var(--red); }
+        .nav-toggle { display: none; font-size: 1.5rem; color: var(--black); }
+
+        /* ─── TICKER ─── */
+        .ticker-wrap {
+            background: var(--red);
+            overflow: hidden;
+            padding: 0.625rem 0;
+            /* sits just below the fixed nav */
+        }
+        .ticker-track {
+            display: flex;
+            gap: 0;
+            animation: ticker-scroll 28s linear infinite;
+            width: max-content;
+        }
+        .ticker-wrap:hover .ticker-track { animation-play-state: paused; }
+        @keyframes ticker-scroll {
+            0%   { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .ticker-item {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            white-space: nowrap;
+            font-size: 0.6875rem; font-weight: 600;
+            letter-spacing: 1.5px; text-transform: uppercase;
+            color: rgba(255,255,255,0.92);
+            padding: 0 2.5rem;
+        }
+        .ticker-sep {
+            display: inline-block;
+            width: 4px; height: 4px;
+            background: rgba(255,255,255,0.4);
+            border-radius: 50%;
+            margin: 0 0.75rem;
+            flex-shrink: 0;
+        }
+
+        /* ─── HERO ─── */
+        .hero {
+            padding: 11rem 2rem 6rem;
+            max-width: var(--max-w); margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 420px;
+            gap: 4rem;
+            align-items: center;
+        }
+        .hero-left {}
+        .hero-fda {
+            font-size: 0.6875rem; font-weight: 600;
+            letter-spacing: 2px; text-transform: uppercase;
+            color: var(--red);
+            margin-bottom: 2rem;
+            display: flex; align-items: center; gap: 0.5rem;
+        }
+        .hero-fda::before {
+            content: ''; width: 8px; height: 8px;
+            background: var(--red); border-radius: 50%;
+            display: inline-block;
+        }
+        .hero h1 {
+            font-family: var(--serif);
+            font-size: clamp(3rem, 5.5vw, 4.5rem);
+            font-weight: 400;
+            line-height: 1.08;
+            letter-spacing: -0.01em;
+            margin-bottom: 2rem;
+            max-width: 600px;
+        }
+        .hero h1 em {
+            font-style: italic;
+            color: var(--red);
+        }
+        .hero-desc {
+            font-size: 1.0625rem; line-height: 1.75;
+            color: #555; max-width: 480px;
+            margin-bottom: 2.5rem;
+        }
+        .hero-actions { display: flex; gap: 0.75rem; align-items: center; }
+        .btn {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            padding: 0.875rem 2rem;
+            font-size: 0.875rem; font-weight: 600;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+        .btn-fill {
+            background: var(--red); color: var(--white);
+        }
+        .btn-fill:hover {
+            background: #c7050f;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(227,6,19,0.2);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid var(--warm-gray);
+            color: var(--black);
+        }
+        .btn-outline:hover {
+            border-color: var(--black);
+        }
+        .btn-arrow {
+            width: 16px; height: 16px;
+            transition: transform 0.3s;
+        }
+        .btn:hover .btn-arrow { transform: translateX(3px); }
+
+        .hero-right {
+            position: relative;
+        }
+        .hero-img {
+            border-radius: 8px;
+            box-shadow: 0 24px 48px rgba(0,0,0,0.08);
+        }
+        .hero-img-badge {
+            position: absolute; bottom: -16px; left: -20px;
+            background: var(--black); color: var(--white);
+            padding: 1rem 1.25rem; border-radius: 6px;
+            font-size: 0.75rem; font-weight: 500;
+            line-height: 1.5;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+        }
+        .hero-img-badge strong {
+            display: block; font-size: 1.5rem;
+            font-family: var(--serif);
+            color: var(--red); font-weight: 400;
+        }
+
+        /* ─── STATS STRIP ─── */
+        .stats {
+            border-top: 1px solid rgba(0,0,0,0.08);
+            border-bottom: 1px solid rgba(0,0,0,0.08);
+            padding: 3rem 2rem;
+        }
+        .stats-inner {
+            max-width: var(--max-w); margin: 0 auto;
+            display: flex; justify-content: space-between;
+            align-items: baseline;
+        }
+        .stat { text-align: center; }
+        .stat-num {
+            font-family: var(--serif);
+            font-size: 2.75rem; font-weight: 400;
+            line-height: 1; color: var(--black);
+        }
+        .stat-label {
+            font-size: 0.6875rem; font-weight: 500;
+            color: var(--mid-gray);
+            letter-spacing: 1px; text-transform: uppercase;
+            margin-top: 0.5rem;
+        }
+
+        /* ─── PRODUCTS ─── */
+        .products {
+            padding: 7rem 2rem;
+            max-width: var(--max-w); margin: 0 auto;
+        }
+        .products-header {
+            display: flex; justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 3.5rem;
+            gap: 2rem;
+        }
+        .products-header h2 {
+            font-family: var(--serif); font-weight: 400;
+            font-size: clamp(2rem, 3.5vw, 2.75rem);
+            line-height: 1.15;
+            max-width: 400px;
+        }
+        .products-header p {
+            font-size: 0.9375rem; color: #666;
+            max-width: 320px; line-height: 1.7;
+            text-align: right;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            align-items: stretch;
+        }
+        .p-card {
+            background: var(--white);
+            border: 1px solid rgba(0,0,0,0.06);
+            border-radius: 6px;
+            overflow: hidden;
+            transition: box-shadow 0.4s, transform 0.4s;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+        .p-card:hover {
+            box-shadow: 0 16px 40px rgba(0,0,0,0.07);
+            transform: translateY(-4px);
+        }
+        .p-card.featured {
+            border-color: rgba(227,6,19,0.2);
+        }
+        .p-card-tag {
+            position: absolute; top: 12px; right: 12px;
+            background: var(--red); color: white;
+            font-size: 0.5625rem; font-weight: 700;
+            padding: 0.25rem 0.625rem; border-radius: 3px;
+            letter-spacing: 1.5px; text-transform: uppercase;
+            z-index: 2;
+        }
+        .p-card-img {
+            height: 200px;
+            background: var(--off-white);
+            display: flex; align-items: center; justify-content: center;
+            padding: 1.5rem;
+            overflow: hidden;
+        }
+        .p-card-img img {
+            max-height: 100%; object-fit: contain;
+            transition: transform 0.5s;
+        }
+        .p-card:hover .p-card-img img { transform: scale(1.03); }
+        .p-card-body {
+            padding: 1.5rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .p-card-dose {
+            font-size: 0.625rem; font-weight: 600;
+            color: var(--mid-gray);
+            letter-spacing: 1.5px; text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+        .p-card-name {
+            font-family: var(--serif);
+            font-size: 1.25rem; font-weight: 400;
+            margin-bottom: 0.5rem;
+        }
+        .p-card-desc {
+            font-size: 0.875rem; color: #666;
+            line-height: 1.65; margin-bottom: 1.25rem;
+            flex: 1;
+        }
+        .p-card-btn {
+            display: inline-flex; align-items: center; gap: 0.375rem;
+            font-size: 0.8125rem; font-weight: 600;
+            color: var(--black);
+            border-bottom: 1.5px solid var(--black);
+            padding-bottom: 2px;
+            transition: color 0.25s, border-color 0.25s;
+        }
+        .p-card-btn:hover { color: var(--red); border-color: var(--red); }
+
+        /* ─── HOW STRIP ─── */
+        .how {
+            background: var(--black);
+            color: var(--white);
+            padding: 6rem 2rem;
+        }
+        .how-inner {
+            max-width: var(--max-w); margin: 0 auto;
+        }
+        .how-top {
+            display: flex; justify-content: space-between;
+            align-items: flex-end; margin-bottom: 4rem;
+        }
+        .how-top h2 {
+            font-family: var(--serif); font-weight: 400;
+            font-size: clamp(2rem, 3.5vw, 2.75rem);
+            line-height: 1.15;
+            max-width: 450px;
+        }
+        .how-top p {
+            font-size: 0.875rem; color: var(--mid-gray);
+            max-width: 280px; text-align: right; line-height: 1.7;
+        }
+        .how-steps {
+            display: grid; grid-template-columns: repeat(3, 1fr);
+            gap: 0;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        .how-step {
+            padding: 2.5rem 2rem 2.5rem 0;
+            border-right: 1px solid rgba(255,255,255,0.06);
+            position: relative;
+        }
+        .how-step:last-child { border-right: none; }
+        .how-step:not(:first-child) { padding-left: 2rem; }
+        .how-num {
+            font-family: var(--serif);
+            font-size: 3rem; font-weight: 400;
+            color: var(--red);
+            line-height: 1;
+            margin-bottom: 1.25rem;
+        }
+        .how-step h3 {
+            font-family: var(--serif); font-weight: 400;
+            font-size: 1.375rem;
+            margin-bottom: 0.875rem;
+        }
+        .how-step p {
+            font-size: 0.875rem; color: var(--mid-gray);
+            line-height: 1.75;
+        }
+
+        /* ─── EVIDENCE (science + image) ─── */
+        .evidence {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 75vh;
+        }
+        .evidence-img {
+            position: relative; overflow: hidden;
+            background: #2a2a2a;
+        }
+        .evidence-img img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            object-position: center 30%;
+            filter: brightness(1.8) contrast(1.15) saturate(1.2);
+            display: block;
+        }
+        .evidence-img-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(180deg, transparent 50%, rgba(0,0,0,0.4) 100%);
+        }
+        .evidence-img-stat {
+            position: absolute; bottom: 3rem; left: 3rem;
+            color: white;
+        }
+        .evidence-img-stat .big-num {
+            font-family: var(--serif);
+            font-size: 5rem; font-weight: 400;
+            line-height: 1;
+            text-shadow: 0 2px 12px rgba(0,0,0,0.4);
+        }
+        .evidence-img-stat span {
+            display: block;
+            font-size: 0.75rem; font-weight: 500;
+            letter-spacing: 1.5px; text-transform: uppercase;
+            margin-top: 0.5rem; opacity: 0.85;
+        }
+
+        .evidence-content {
+            padding: 5rem 4rem;
+            display: flex; flex-direction: column; justify-content: center;
+            background: var(--white);
+        }
+        .evidence-eyebrow {
+            font-size: 0.625rem; font-weight: 600;
+            letter-spacing: 2.5px; text-transform: uppercase;
+            color: var(--red); margin-bottom: 1.5rem;
+        }
+        .evidence-content h2 {
+            font-family: var(--serif); font-weight: 400;
+            font-size: clamp(1.875rem, 3vw, 2.5rem);
+            line-height: 1.2;
+            margin-bottom: 2rem;
+            max-width: 420px;
+        }
+        .evidence-list { list-style: none; }
+        .evidence-list li {
+            padding: 1.25rem 0;
+            border-bottom: 1px solid rgba(0,0,0,0.06);
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 1rem;
+            align-items: start;
+        }
+        .evidence-list li:first-child { border-top: 1px solid rgba(0,0,0,0.06); }
+        .ev-marker {
+            width: 6px; height: 6px;
+            background: var(--red);
+            border-radius: 50%;
+            margin-top: 0.5rem;
+            flex-shrink: 0;
+        }
+        .evidence-list h4 {
+            font-size: 0.9375rem; font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+        .evidence-list p {
+            font-size: 0.8125rem; color: #666;
+            line-height: 1.7;
+        }
+
+        /* ─── QUOTES ─── */
+        .quotes {
+            padding: 7rem 2rem;
+            max-width: 900px; margin: 0 auto;
+            text-align: center;
+        }
+        .quotes-eyebrow {
+            font-size: 0.625rem; font-weight: 600;
+            letter-spacing: 2.5px; text-transform: uppercase;
+            color: var(--mid-gray); margin-bottom: 3rem;
+        }
+        .quote-carousel {
+            position: relative;
+        }
+        .quote-item {
+            display: none;
+        }
+        .quote-item.active {
+            display: block;
+        }
+        .quote-mark {
+            font-family: Georgia, serif;
+            font-size: 6rem; color: var(--red);
+            line-height: 0.5;
+            margin-bottom: 1rem;
+            opacity: 0.3;
+        }
+        .quote-text {
+            font-family: var(--serif);
+            font-size: clamp(1.5rem, 2.5vw, 2rem);
+            font-weight: 400;
+            line-height: 1.5;
+            margin-bottom: 2rem;
+            color: var(--black);
+            font-style: italic;
+        }
+        .quote-source {
+            font-size: 0.8125rem; font-weight: 600;
+            color: var(--black);
+        }
+        .quote-title {
+            font-size: 0.6875rem; color: var(--mid-gray);
+            margin-top: 0.25rem;
+        }
+        .quote-dots {
+            display: flex; gap: 0.5rem;
+            justify-content: center;
+            margin-top: 2.5rem;
+        }
+        .quote-dot {
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            background: var(--warm-gray);
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .quote-dot.active { background: var(--red); }
+
+        /* ─── CTA ─── */
+        .cta {
+            background: var(--red);
+            color: var(--white);
+            padding: 6rem 2rem;
+            text-align: center;
+        }
+        .cta h2 {
+            font-family: var(--serif); font-weight: 400;
+            font-size: clamp(2rem, 4vw, 3rem);
+            line-height: 1.15;
+            max-width: 550px; margin: 0 auto 1.25rem;
+        }
+        .cta p {
+            font-size: 1rem; line-height: 1.7;
+            max-width: 440px; margin: 0 auto 2.5rem;
+            opacity: 0.85;
+        }
+        .cta-btn {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            background: var(--white); color: var(--red);
+            padding: 1rem 2.5rem;
+            font-size: 0.875rem; font-weight: 700;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+        .cta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+        }
+        .cta-footnotes {
+            margin-top: 2.5rem;
+            display: flex; gap: 2rem; justify-content: center;
+            flex-wrap: wrap;
+        }
+        .cta-note {
+            font-size: 0.6875rem; font-weight: 500;
+            opacity: 0.7;
+            display: flex; align-items: center; gap: 0.375rem;
+        }
+        .cta-note::before {
+            content: ''; width: 4px; height: 4px;
+            background: currentColor; border-radius: 50%;
+            opacity: 0.6;
+        }
+
+        /* ─── FOOTER ─── */
+        .footer {
+            background: var(--black); color: var(--white);
+            padding: 4rem 2rem 2rem;
+        }
+        .footer-inner {
+            max-width: var(--max-w); margin: 0 auto;
+        }
+        .footer-top {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 3rem;
+            padding-bottom: 3rem;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+        .footer-brand {
+            font-family: var(--serif); font-size: 1.5rem;
+            color: var(--red); margin-bottom: 1rem;
+        }
+        .footer-desc {
+            font-size: 0.8125rem; color: var(--mid-gray);
+            line-height: 1.7; max-width: 280px;
+        }
+        .footer-col h5 {
+            font-size: 0.625rem; font-weight: 600;
+            letter-spacing: 2px; text-transform: uppercase;
+            color: var(--mid-gray); margin-bottom: 1.25rem;
+        }
+        .footer-col a {
+            display: block; font-size: 0.8125rem;
+            color: rgba(255,255,255,0.5);
+            margin-bottom: 0.625rem;
+            transition: color 0.25s;
+        }
+        .footer-col a:hover { color: var(--white); }
+        .footer-bottom {
+            padding-top: 1.5rem;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .footer-legal {
+            font-size: 0.625rem; color: rgba(255,255,255,0.3);
+            letter-spacing: 0.5px;
+        }
+
+        /* ─── ANIMATIONS ─── */
+        .anim { opacity: 0; transform: translateY(20px); }
+
+        /* ─── RESPONSIVE ─── */
+        @media (max-width: 1024px) {
+            .hero { grid-template-columns: 1fr; gap: 3rem; }
+            .hero-right { max-width: 460px; }
+            .products-grid { grid-template-columns: 1fr 1fr; }
+            .evidence { grid-template-columns: 1fr; }
+            .evidence-img { height: 55vh; min-height: 380px; }
+            .evidence-content { padding: 3rem 2rem; }
+            .how-steps { grid-template-columns: 1fr; }
+            .how-step { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.08); padding: 2rem 0; }
+            .how-step:not(:first-child) { padding-left: 0; }
+            .footer-top { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 768px) {
+            .nav-right a:not(.nav-btn) { display: none; }
+            .nav-toggle { display: block; }
+            .hero { padding: 9rem 1.25rem 4rem; }
+            .hero h1 { font-size: 2.25rem; }
+            .products-header { flex-direction: column; align-items: flex-start; }
+            .products-header p { text-align: left; }
+            .products-grid { grid-template-columns: 1fr; }
+            .stats-inner { flex-wrap: wrap; gap: 2rem 3rem; justify-content: center; }
+            .how-top { flex-direction: column; gap: 1rem; align-items: flex-start; }
+            .how-top p { text-align: left; }
+            .footer-top { grid-template-columns: 1fr; gap: 2rem; }
+            .footer-bottom { flex-direction: column; gap: 1rem; }
+            .cta-footnotes { flex-direction: column; align-items: center; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav class="nav">
+    <div class="nav-inner">
+        <a class="nav-logo" href="#">IOSAT</a>
+        <div class="nav-right">
+            <a href="#products">Products</a>
+            <a href="#how">How It Works</a>
+            <a href="#evidence">Research</a>
+            <a href="#cta" class="nav-btn">Get Protected</a>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="hero">
+    <div class="hero-left">
+        <div class="hero-fda anim">FDA Approved Since 1982</div>
+        <h1 class="anim">Thyroid protection for <em>nuclear emergencies</em></h1>
+        <p class="hero-desc anim">IOSAT is the only FDA-approved, full-strength potassium iodide tablet. One dose completely blocks thyroid absorption of radioactive iodine&mdash;the leading cause of radiation-induced cancer.</p>
+        <div class="hero-actions anim">
+            <a href="#products" class="btn btn-fill">
+                View products
+                <svg class="btn-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+            </a>
+            <a href="#evidence" class="btn btn-outline">See the research</a>
+        </div>
+    </div>
+    <div class="hero-right anim">
+        <img class="hero-img" src="./images/IOSAT-Family-Pack-8-500x295.jpg" alt="IOSAT Family Pack"/>
+        <div class="hero-img-badge">
+            <strong>#1</strong>
+            U.S. Government<br/>KI Supplier
+        </div>
+    </div>
+</section>
+
+<!-- Ticker — below hero -->
+<div class="ticker-wrap">
+    <div class="ticker-track">
+        <span class="ticker-item">FDA Approved Since 1982<span class="ticker-sep"></span></span>
+        <span class="ticker-item">Only Full-Strength KI Tablet<span class="ticker-sep"></span></span>
+        <span class="ticker-item">100% Thyroid Blocking<span class="ticker-sep"></span></span>
+        <span class="ticker-item">#1 U.S. Government KI Supplier<span class="ticker-sep"></span></span>
+        <span class="ticker-item">Made in the USA<span class="ticker-sep"></span></span>
+        <span class="ticker-item">GMP Certified Facility<span class="ticker-sep"></span></span>
+        <span class="ticker-item">Ships in 24 Hours<span class="ticker-sep"></span></span>
+        <span class="ticker-item">Trusted by DoD &amp; Homeland Security<span class="ticker-sep"></span></span>
+        <span class="ticker-item">FDA Approved Since 1982<span class="ticker-sep"></span></span>
+        <span class="ticker-item">Only Full-Strength KI Tablet<span class="ticker-sep"></span></span>
+        <span class="ticker-item">100% Thyroid Blocking<span class="ticker-sep"></span></span>
+        <span class="ticker-item">#1 U.S. Government KI Supplier<span class="ticker-sep"></span></span>
+        <span class="ticker-item">Made in the USA<span class="ticker-sep"></span></span>
+        <span class="ticker-item">GMP Certified Facility<span class="ticker-sep"></span></span>
+        <span class="ticker-item">Ships in 24 Hours<span class="ticker-sep"></span></span>
+        <span class="ticker-item">Trusted by DoD &amp; Homeland Security<span class="ticker-sep"></span></span>
+    </div>
+</div>
+
+<!-- Stats -->
+<section class="stats">
+    <div class="stats-inner">
+        <div class="stat anim">
+            <div class="stat-num">40+</div>
+            <div class="stat-label">Years Trusted</div>
+        </div>
+        <div class="stat anim">
+            <div class="stat-num">100%</div>
+            <div class="stat-label">Effective Blocking</div>
+        </div>
+        <div class="stat anim">
+            <div class="stat-num">Millions</div>
+            <div class="stat-label">People Protected</div>
+        </div>
+        <div class="stat anim">
+            <div class="stat-num">14</div>
+            <div class="stat-label">Tablets Per Pack</div>
+        </div>
+    </div>
+</section>
+
+<!-- Products -->
+<section class="products" id="products">
+    <div class="products-header">
+        <h2 class="anim">Clinical-grade protection, three dosage options</h2>
+        <p class="anim">Manufactured under strict pharmaceutical guidelines with guaranteed shelf life and FDA certification.</p>
+    </div>
+
+    <div class="products-grid">
+        <div class="p-card featured anim">
+            <div class="p-card-tag">Most Popular</div>
+            <div class="p-card-img">
+                <img src="./images/IOSAT-Family-Pack-8-500x295.jpg" alt="IOSAT Family Pack"/>
+            </div>
+            <div class="p-card-body">
+                <div class="p-card-dose">Family &middot; Mixed Dosages</div>
+                <div class="p-card-name">Family Protection Bundle</div>
+                <p class="p-card-desc">Complete household coverage. Pack of 8 with four 130mg adult doses and four 65mg pediatric doses. Everything one family needs.</p>
+                <a href="#" class="p-card-btn">
+                    Secure supply
+                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+                </a>
+            </div>
+        </div>
+        <div class="p-card anim">
+            <div class="p-card-img">
+                <img src="./images/IOSAT-130mg-pack-front_printed-strip-500x295.jpg" alt="IOSAT 130mg"/>
+            </div>
+            <div class="p-card-body">
+                <div class="p-card-dose">Adult &middot; 130mg</div>
+                <div class="p-card-name">IOSAT Potassium Iodide</div>
+                <p class="p-card-desc">Full-strength adult dose. 14 tablets per pack for maximum thyroid protection per FDA guidelines.</p>
+                <a href="#" class="p-card-btn">
+                    Add to cart
+                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+                </a>
+            </div>
+        </div>
+        <div class="p-card anim">
+            <div class="p-card-img">
+                <img src="./images/IOSAT-65mg-pack-front-stamped-500x295.jpg" alt="IOSAT 65mg"/>
+            </div>
+            <div class="p-card-body">
+                <div class="p-card-dose">Pediatric &middot; 65mg</div>
+                <div class="p-card-name">Child IOSAT Tablets</div>
+                <p class="p-card-desc">Precisely formulated pediatric dosage for children's safety. 14 tablets per pack for complete protection.</p>
+                <a href="#" class="p-card-btn">
+                    Add to cart
+                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How -->
+<section class="how" id="how">
+    <div class="how-inner">
+        <div class="how-top">
+            <h2 class="anim">Three steps between exposure and protection</h2>
+            <p class="anim">A biological defense validated by decades of clinical research and real-world emergencies.</p>
+        </div>
+        <div class="how-steps">
+            <div class="how-step anim">
+                <div class="how-num">01</div>
+                <h3>Take the tablet</h3>
+                <p>When authorities announce a nuclear event, take one IOSAT tablet as directed. Stable iodine begins absorbing within minutes of ingestion.</p>
+            </div>
+            <div class="how-step anim">
+                <div class="how-num">02</div>
+                <h3>Thyroid saturates</h3>
+                <p>Stable iodine floods the thyroid gland and fills all receptor sites, creating a molecular shield against radioactive iodine.</p>
+            </div>
+            <div class="how-step anim">
+                <div class="how-num">03</div>
+                <h3>Complete blocking</h3>
+                <p>With no open receptors remaining, radioactive iodine passes harmlessly through the body. Thyroid cancer risk drops to effectively zero.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Evidence -->
+<section class="evidence" id="science">
+    <div class="evidence-img">
+        <img src="./images/power-plant.jpg" alt="Nuclear Power Plant"/>
+        <div class="evidence-img-overlay"></div>
+        <div class="evidence-img-stat anim">
+            <div class="big-num">300+</div>
+            <span>Miles nuclear fallout can travel</span>
+        </div>
+    </div>
+    <div class="evidence-content">
+        <div class="evidence-eyebrow anim">The Science</div>
+        <h2 class="anim">Why thyroid protection matters</h2>
+        <ul class="evidence-list">
+            <li class="anim">
+                <div class="ev-marker"></div>
+                <div>
+                    <h4>Chernobyl: 90% thyroid cancer</h4>
+                    <p>Over 90% of all radiation-induced cancers from Chernobyl were thyroid-related. Documented damage extended hundreds of miles downwind from the site.</p>
+                </div>
+            </li>
+            <li class="anim">
+                <div class="ev-marker"></div>
+                <div>
+                    <h4>Children absorb 2&ndash;3x more</h4>
+                    <p>Growing thyroid glands absorb radioactive iodine faster and in greater quantities than adults, making early pediatric protection essential.</p>
+                </div>
+            </li>
+            <li class="anim">
+                <div class="ev-marker"></div>
+                <div>
+                    <h4>Fukushima proved it works</h4>
+                    <p>Populations with pre-distributed KI showed zero increase in thyroid cancer rates. Areas without KI access saw epidemic-level spikes.</p>
+                </div>
+            </li>
+        </ul>
+    </div>
+</section>
+
+<!-- Quotes -->
+<section class="quotes" id="evidence">
+    <div class="quotes-eyebrow anim">What the authorities say</div>
+    <div class="quote-carousel">
+        <div class="quote-item active anim" data-q="0">
+            <div class="quote-mark">&ldquo;</div>
+            <p class="quote-text">100% effective in preventing radiation-induced effects, including thyroid cancer. A protective measure that can be used even if all other safeguards fail.</p>
+            <div class="quote-source">World Health Organization</div>
+            <div class="quote-title">Official Protocol on KI Distribution</div>
+        </div>
+        <div class="quote-item" data-q="1">
+            <div class="quote-mark">&ldquo;</div>
+            <p class="quote-text">Potassium iodide is a reasonable and prudent supplement to sheltering and evacuation for the protection of the public in the event of a nuclear emergency.</p>
+            <div class="quote-source">U.S. Nuclear Regulatory Commission</div>
+            <div class="quote-title">Federal Policy Statement</div>
+        </div>
+    </div>
+    <div class="quote-dots">
+        <div class="quote-dot active" data-q="0"></div>
+        <div class="quote-dot" data-q="1"></div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="cta">
+    <h2 class="anim">When the siren sounds,<br/>pharmacies close</h2>
+    <p class="anim">Supply chains break in emergencies. The only reliable thyroid protection is the one already in your home.</p>
+    <a href="#products" class="cta-btn anim">
+        Secure your family's supply
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+    </a>
+    <div class="cta-footnotes anim">
+        <span class="cta-note">FDA Approved</span>
+        <span class="cta-note">Made in USA</span>
+        <span class="cta-note">Ships in 24 hours</span>
+        <span class="cta-note">GMP Certified</span>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="footer-inner">
+        <div class="footer-top">
+            <div>
+                <div class="footer-brand">IOSAT</div>
+                <p class="footer-desc">The largest U.S. supplier of potassium iodide, serving the Department of Defense, Homeland Security, and HHS for over four decades.</p>
+            </div>
+            <div class="footer-col">
+                <h5>Resources</h5>
+                <a href="#">FAQ</a>
+                <a href="#">Reactor Locator</a>
+                <a href="#">How KI Protects</a>
+                <a href="#">FDA Guidance</a>
+            </div>
+            <div class="footer-col">
+                <h5>Products</h5>
+                <a href="#">Adult 130mg</a>
+                <a href="#">Child 65mg</a>
+                <a href="#">Family Pack</a>
+                <a href="#">Bulk Orders</a>
+            </div>
+            <div class="footer-col">
+                <h5>Company</h5>
+                <a href="#">About Anbex</a>
+                <a href="#">Contact</a>
+                <a href="#">Press</a>
+                <a href="#">Shipping</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span class="footer-legal">&copy; 2026 Anbex, Inc. All rights reserved. IOSAT&reg; is FDA-approved for thyroid protection during nuclear emergencies.</span>
+        </div>
+    </div>
+</footer>
+
+<script>
+gsap.registerPlugin(ScrollTrigger);
+
+// ─── Scroll animations ───
+// Simple, natural reveals — no gimmicky effects
+document.querySelectorAll('.anim').forEach(el => {
+    gsap.to(el, {
+        opacity: 1, y: 0,
+        duration: 0.8,
+        ease: 'power2.out',
+        scrollTrigger: {
+            trigger: el,
+            start: 'top 88%',
+            once: true
+        }
+    });
+});
+
+// Stagger product cards
+gsap.utils.toArray('.p-card.anim').forEach((card, i) => {
+    gsap.to(card, {
+        opacity: 1, y: 0,
+        duration: 0.7,
+        delay: i * 0.12,
+        ease: 'power2.out',
+        scrollTrigger: {
+            trigger: '.products-grid',
+            start: 'top 80%',
+            once: true
+        }
+    });
+});
+
+// Stagger how-steps
+gsap.utils.toArray('.how-step.anim').forEach((step, i) => {
+    gsap.to(step, {
+        opacity: 1, y: 0,
+        duration: 0.7,
+        delay: i * 0.15,
+        ease: 'power2.out',
+        scrollTrigger: {
+            trigger: '.how-steps',
+            start: 'top 80%',
+            once: true
+        }
+    });
+});
+
+// Stagger stats
+gsap.utils.toArray('.stat.anim').forEach((s, i) => {
+    gsap.to(s, {
+        opacity: 1, y: 0,
+        duration: 0.6,
+        delay: i * 0.1,
+        ease: 'power2.out',
+        scrollTrigger: {
+            trigger: '.stats',
+            start: 'top 88%',
+            once: true
+        }
+    });
+});
+
+// Stagger evidence list items
+gsap.utils.toArray('.evidence-list li.anim').forEach((li, i) => {
+    gsap.to(li, {
+        opacity: 1, y: 0,
+        duration: 0.6,
+        delay: i * 0.12,
+        ease: 'power2.out',
+        scrollTrigger: {
+            trigger: '.evidence-list',
+            start: 'top 80%',
+            once: true
+        }
+    });
+});
+
+// Parallax on evidence image
+gsap.to('.evidence-img img', {
+    yPercent: 8,
+    ease: 'none',
+    scrollTrigger: {
+        trigger: '.evidence',
+        start: 'top bottom',
+        end: 'bottom top',
+        scrub: true
+    }
+});
+
+// ─── Quote carousel ───
+const quoteItems = document.querySelectorAll('.quote-item');
+const quoteDots = document.querySelectorAll('.quote-dot');
+let currentQuote = 0;
+
+function showQuote(idx) {
+    quoteItems.forEach(q => q.classList.remove('active'));
+    quoteDots.forEach(d => d.classList.remove('active'));
+    quoteItems[idx].classList.add('active');
+    quoteDots[idx].classList.add('active');
+    currentQuote = idx;
+
+    // Animate in
+    gsap.fromTo(quoteItems[idx],
+        { opacity: 0, y: 10 },
+        { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' }
+    );
+}
+
+quoteDots.forEach(dot => {
+    dot.addEventListener('click', () => {
+        showQuote(parseInt(dot.dataset.q));
+    });
+});
+
+// Auto rotate
+setInterval(() => {
+    showQuote((currentQuote + 1) % quoteItems.length);
+}, 6000);
+
+// Nav is always sticky — no hide behavior
+
+// ─── Smooth anchor scroll ───
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) {
+            e.preventDefault();
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    });
+});
+</script>
+</body>
+</html>

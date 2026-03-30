@@ -1,0 +1,56 @@
+/* ============================================================
+   IOSAT® — External Stylesheet (Supplementary)
+   Primary styles are inline in index.html for performance.
+   This file contains utility classes and supplementary styles.
+   ============================================================ */
+
+/* Smooth selection color */
+::selection {
+    background: rgba(227, 6, 19, 0.12);
+    color: #1A1A1E;
+}
+
+::-moz-selection {
+    background: rgba(227, 6, 19, 0.12);
+    color: #1A1A1E;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #F0F0F3;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #C4C4CC;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #A1A1AA;
+}
+
+/* Focus visible for accessibility */
+*:focus-visible {
+    outline: 2px solid #E30613;
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+/* Image loading placeholder */
+img {
+    background: #F7F5F2;
+    transition: opacity 0.4s ease;
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
